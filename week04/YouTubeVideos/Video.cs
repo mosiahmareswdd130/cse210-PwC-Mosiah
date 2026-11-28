@@ -1,37 +1,31 @@
-namespace YoutubeVideos;
+namespace YouTubeVideos;
 
 public class Video
 {
-    private string _title;
-    private string _author;
-    private int _lengthInSeconds;
-    private List<Comment> _comments;
+    public string Title { get; set; }
+    public string Author { get; set; }
+    public int LengthSeconds { get; set; }
+    private List<Comment> _comments = new List<Comment>();
 
-    public Video( string title, string author, int lengthInSeconds)
+    public Video(string title, string author, int lengthSeconds)
     {
-        _title = title;
-        _author = author;
-        _lengthInSeconds = lengthInSeconds;
-        _comments = new List<Comment>();
+        Title = title;
+        Author = author;
+        LengthSeconds = lengthSeconds;
     }
 
-    public string GetTitle() => _title;
-    public string GetAuthor() => _author;
-    public int GetLengthInSeconds() => _lengthInSeconds;
-    public List<Comment> GetComments() => _comments;
-
-    public void SetTitle(string title) => _title = title;
-    public void SetAuthor(string author) => _author = author;
-    public void SetLengthInSeconds(int seconds) => _lengthInSeconds = seconds;
-    public void AddComment(Comment comment) => _comments.Add(comment);
-    public int GetNumberOfComments() => _comments.Count;
-
-
-    public string GetFormattedLength()
+    public void AddComment(Comment comment)
     {
-        int minutes = _lengthInSeconds / 60;
-        int seconds = _lengthInSeconds % 60;
-        return$"{minutes}{seconds:D2}";
+        _comments.Add(comment);
     }
-    
+
+    public int GetCommentCount()
+    {
+        return _comments.Count;
+    }
+
+    public List<Comment> GetComments()
+    {
+        return _comments;
+    }
 }

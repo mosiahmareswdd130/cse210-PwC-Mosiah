@@ -1,19 +1,13 @@
-namespace YoutubeVideos;
+namespace YouTubeVideos;
 
 public class Comment
 {
-    public string _commenterName;
-    public string _text;
+    public string Name { get; set; }
+    public string Text { get; set; }
 
-    public Comment(String commenterName, string text)
+    public Comment(string name, string text)
     {
-        _commenterName = commenterName;
-        _text = text;
+        Name = name;
+        Text = text;
     }
-
-    public string GetCommenterName() => _commenterName;
-    public string GetText() => _text;
-
-    public string SetCommenterName(string name) => _commenterName = name;
-    public string SetText(string text) => _text = text;
 }
